@@ -1,23 +1,23 @@
 import { useEffect, useState } from 'react';
 import Filters from './components/Filters';
 import CandidatesTable from './components/CandidatesTable';
-import type { Candidate } from './types/Candidate';
+import type { Candidate, FiltersType } from './types/Candidate';
 import { Container, Typography, Button, Box } from '@mui/material';
 import FilterListOffIcon from '@mui/icons-material/FilterListOff';
 
-function App() {
+const App: React.FC = () => {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState<FiltersType>({
     name: '',
     position: '',
     status: '',
-    yearsOfExperience: '' as number | ''
+    yearsOfExperience: ''
   });
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const fetchCandidates = async () => { // I decided not to use Tanstack query due that i have json server and the data is static for this assigment
+    const fetchCandidates = async ()   => { // I decided not to use Tanstack query due that I have json server and the data is static for this assignment
       setLoading(true);
       setError(null);
       try {
@@ -38,8 +38,8 @@ function App() {
     fetchCandidates();
   }, []); // no dependency --> only run once when initialize component
 
-  const handleFilterChange = (key: string, value: any) => {
-    setFilters((prev) => ({ ...prev, [key]: value }));
+  const handleFilterChange = (key: keyof FiltersType, value: FiltersType[keyof FiltersType]) => {
+    setFilters(prev => ({ ...prev, [key]: value }));
   };
 
   const filteredCandidates = candidates.filter((c) => {

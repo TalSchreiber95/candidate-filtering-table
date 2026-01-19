@@ -1,5 +1,5 @@
 import React from 'react';
-import type { CandidateStatus } from '../types/Candidate';
+import type { CandidateStatus, FiltersType } from '../types/Candidate';
 import { TextField, MenuItem, Box } from '@mui/material';
 
 interface FiltersProps {
@@ -7,7 +7,7 @@ interface FiltersProps {
   position: string;
   status: string;
   yearsOfExperience: number | '';
-  onFilterChange: (key: string, value: any) => void;
+  onFilterChange: <K extends keyof FiltersType>(key: K, value: FiltersType[K]) => void;
 }
 
 const positions = ['Frontend', 'Backend', 'Fullstack'];

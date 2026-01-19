@@ -18,10 +18,10 @@ interface TableProps {
 }
 
 const CandidatesTable: React.FC<TableProps> = ({ candidates }) => {
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState<number>(0);
   const rowsPerPage = 10;
 
-  const handleChangePage = (_: unknown, newPage: number) => {
+  const handleChangePage: (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => void = (_, newPage) => {
     setPage(newPage);
   };
 

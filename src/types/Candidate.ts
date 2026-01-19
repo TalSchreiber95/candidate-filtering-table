@@ -8,3 +8,10 @@ export interface Candidate {
   status: CandidateStatus;
   yearsOfExperience: number;
 }
+
+export type FiltersType = {
+  name: string;
+  position: string;
+  status: string;
+  yearsOfExperience: number | '';
+};
