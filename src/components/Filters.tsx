@@ -1,16 +1,12 @@
 import React from 'react';
-import type { CandidateStatus, FiltersType } from '../types/Candidate';
+import type { CandidatePositions, CandidateStatus, FiltersType } from '../types/Candidate';
 import { TextField, MenuItem, Box } from '@mui/material';
 
-interface FiltersProps {
-  name: string;
-  position: string;
-  status: string;
-  yearsOfExperience: number | '';
+interface FiltersProps extends FiltersType {
   onFilterChange: <K extends keyof FiltersType>(key: K, value: FiltersType[K]) => void;
 }
 
-const positions = ['Frontend', 'Backend', 'Fullstack'];
+const positions: CandidatePositions[] = ['Frontend', 'Backend', 'Fullstack'];
 const statuses: CandidateStatus[] = ['New', 'Interview', 'Hired'];
 
 const Filters: React.FC<FiltersProps> = ({
@@ -38,8 +34,8 @@ const Filters: React.FC<FiltersProps> = ({
           label="Position"
           fullWidth
           value={position}
-          onChange={(e) => onFilterChange('position', e.target.value)}
-          disabled={name.trim() === ''}
+          onChange={(e) => onFilterChange('position', e.target.value as CandidatePositions)} // one of the option in CandidatePositions
+          disabled={!name}
         >
           <MenuItem value="">Select Position</MenuItem>
           {positions.map((pos) => (
@@ -54,8 +50,8 @@ const Filters: React.FC<FiltersProps> = ({
           label="Status"
           fullWidth
           value={status}
-          onChange={(e) => onFilterChange('status', e.target.value)}
-          disabled={position === ''}
+          onChange={(e) => onFilterChange('status', e.target.value as CandidateStatus)} // one of the option in CandidateStatus
+          disabled={!position}
         >
           <MenuItem value="">Select Status</MenuItem>
           {statuses.map((st) => (
@@ -70,11 +66,11 @@ const Filters: React.FC<FiltersProps> = ({
           label="Years of Experience"
           fullWidth
           slotProps={{ htmlInput: { min: 0 } }}
-          value={yearsOfExperience}
+          value={yearsOfExperience ?? ""}
           onChange={(e) => {
             const value = e.target.value;
             if (value === '') {
-              onFilterChange('yearsOfExperience', '');
+              onFilterChange('yearsOfExperience', undefined);
             } else {
               const num = Math.max(0, Number(value)); // validate that the minimum number is 0 or choosen num
               onFilterChange('yearsOfExperience', num);

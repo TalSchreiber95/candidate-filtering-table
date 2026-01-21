@@ -16,7 +16,7 @@ import {
 interface TableProps {
   candidates: Candidate[];
 }
-
+const headers: string[] = ["Name", "Email", "Position", "Status", "Years of Experience"]
 const CandidatesTable: React.FC<TableProps> = ({ candidates }) => {
   const [page, setPage] = useState<number>(0);
   const rowsPerPage = 10;
@@ -42,14 +42,11 @@ const CandidatesTable: React.FC<TableProps> = ({ candidates }) => {
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell><strong>Name</strong></TableCell>
-              <TableCell><strong>Email</strong></TableCell>
-              <TableCell><strong>Position</strong></TableCell>
-              <TableCell><strong>Status</strong></TableCell>
-              <TableCell><strong>Years of Experience</strong></TableCell>
+              {headers.map((v, index) => (
+                <TableCell key={index}><strong>{v}</strong></TableCell>
+              ))}
             </TableRow>
           </TableHead>
-
           <TableBody>
             {paginatedCandidates.map((c) => (
               <TableRow key={c.id}>

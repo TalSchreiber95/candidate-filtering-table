@@ -6,18 +6,14 @@ import { Container, Typography, Button, Box } from '@mui/material';
 import FilterListOffIcon from '@mui/icons-material/FilterListOff';
 
 const App: React.FC = () => {
+  const resetValues: FiltersType = { name: '', position: "", status: "", yearsOfExperience: undefined }
   const [candidates, setCandidates] = useState<Candidate[]>([]);
-  const [filters, setFilters] = useState<FiltersType>({
-    name: '',
-    position: '',
-    status: '',
-    yearsOfExperience: ''
-  });
+  const [filters, setFilters] = useState<FiltersType>(resetValues);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const fetchCandidates = async ()   => { // I decided not to use Tanstack query due that I have json server and the data is static for this assignment
+    const fetchCandidates = async () => { // I decided not to use Tanstack query due that I have json server and the data is static for this assignment
       setLoading(true);
       setError(null);
       try {
@@ -51,14 +47,14 @@ const App: React.FC = () => {
     const matchesStatus =
       filters.status === '' || c.status === filters.status;
     const matchesExperience =
-      filters.yearsOfExperience === '' ||
-      c.yearsOfExperience >= filters.yearsOfExperience;
+      !filters.yearsOfExperience ||
+      c.yearsOfExperience && c.yearsOfExperience >= filters.yearsOfExperience; // yearsOfExperience!=undefined && ... 
 
     return matchesName && matchesPosition && matchesStatus && matchesExperience;
   });
 
   const resetFilters = () => {
-    setFilters({ name: '', position: '', status: '', yearsOfExperience: '' });
+    setFilters(resetValues);
   };
 
   return (
@@ -96,7 +92,7 @@ const App: React.FC = () => {
             </Button>
 
             <Box width="100%">
-              <CandidatesTable candidates={filteredCandidates} key={filteredCandidates.length} />
+              <CandidatesTable candidates={filteredCandidates} />
             </Box>
           </div>}
       </Box>
